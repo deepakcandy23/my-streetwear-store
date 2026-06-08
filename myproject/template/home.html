@@ -1,0 +1,522 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MY STREETWEAR</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f5f6;
+        }
+
+        .navbar {
+            height: 80px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff3f6c;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            color: black;
+        }
+
+        .nav-links a:hover {
+            color: #ff3f6c;
+        }
+
+        .search-section {
+            background: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .search-section input {
+            width: 70%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .search-section button {
+            padding: 15px 25px;
+            background: #ff3f6c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .hero {
+            height: 600px;
+            background: url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, .6);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            background: #ff3f6c;
+            padding: 15px 30px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin: 60px 0 40px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 0 50px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .category-card:hover {
+            background: #ff3f6c;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .brand {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            margin-top: 8px;
+        }
+
+        .rating {
+            color: green;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .card-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff3f6c;
+            margin-top: 10px;
+        }
+
+        .discount {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .view-btn {
+            background: black;
+            color: white;
+        }
+
+        .cart-btn {
+            background: #ff3f6c;
+            color: white;
+        }
+
+        .wishlist-btn {
+            background: white;
+            border: 1px solid #ff3f6c;
+            color: #ff3f6c;
+        }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 20px 50px;
+        }
+
+        .brand-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .deals {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 50px;
+        }
+
+        .deal-card {
+            background: #ff3f6c;
+            padding: 35px;
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .newsletter {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .newsletter input {
+            width: 60%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .newsletter button {
+            padding: 15px 30px;
+            background: #ff3f6c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 60px;
+            margin-top: 60px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            MY STREETWEAR
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/cart/">Cart</a>
+            <a href="/wishlist/">Wishlist</a>
+            <a href="/orders/">Orders</a>
+            <a href="/profile/">Profile</a>
+
+            {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+            {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="search-section">
+
+        <form method="GET">
+
+            <input type="text" name="q" placeholder="Search for products...">
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>BIG FASHION SALE</h1>
+
+            <p>UP TO 70% OFF ON STREETWEAR</p>
+
+            <a href="#products" class="hero-btn">
+                SHOP NOW
+            </a>
+
+        </div>
+
+    </div>
+    <h1 class="section-title">
+        Shop By Category
+    </h1>
+    
+    <div class="category-grid">
+    
+        <div class="category-card">
+            👕 T-Shirts
+        </div>
+    
+        <div class="category-card">
+            🧥 Hoodies
+        </div>
+    
+        <div class="category-card">
+            👖 Jeans
+        </div>
+    
+        <div class="category-card">
+            👟 Sneakers
+        </div>
+    
+        <div class="category-card">
+            🧢 Caps
+        </div>
+    
+        <div class="category-card">
+            ⌚ Accessories
+        </div>
+    
+    </div>
+    
+    <h1 class="section-title">
+        🔥 Trending Products
+    </h1>
+    
+    <div class="products" id="products">
+    
+        {% for product in products %}
+    
+        <div class="card">
+    
+            {% if product.image %}
+            <img src="{{ product.image.url }}">
+            {% endif %}
+    
+            <div class="card-body">
+    
+                <div class="brand">
+                    MY STREETWEAR
+                </div>
+    
+                <h2 class="card-title">
+                    {{ product.name }}
+                </h2>
+    
+                <div class="rating">
+                    ⭐ 4.5
+                </div>
+    
+                <div class="card-price">
+                    ₹{{ product.price }}
+                </div>
+    
+                <div class="discount">
+                    40% OFF
+                </div>
+    
+                <a href="/product/{{ product.id }}/" class="btn view-btn">
+                    View
+                </a>
+    
+                <a href="/add-to-cart/{{ product.id }}/" class="btn cart-btn">
+                    Cart
+                </a>
+    
+                <a href="/add-to-wishlist/{{ product.id }}/" class="btn wishlist-btn">
+                    ❤️
+                </a>
+    
+            </div>
+    
+        </div>
+    
+        {% endfor %}
+    
+    </div>
+    
+    <h1 class="section-title">
+        🆕 New Arrivals
+    </h1>
+    
+    <div class="deals">
+    
+        <div class="deal-card">
+            <h2>Oversized Tees</h2>
+            <p>Latest Street Collection</p>
+        </div>
+    
+        <div class="deal-card">
+            <h2>Premium Hoodies</h2>
+            <p>Winter Collection</p>
+        </div>
+    
+        <div class="deal-card">
+            <h2>Trending Sneakers</h2>
+            <p>New Season Drop</p>
+        </div>
+    
+    </div>
+    
+    <h1 class="section-title">
+        🏆 Top Brands
+    </h1>
+    
+    <div class="brand-grid">
+    
+        <div class="brand-card">Nike</div>
+        <div class="brand-card">Adidas</div>
+        <div class="brand-card">Puma</div>
+        <div class="brand-card">Levis</div>
+        <div class="brand-card">Roadster</div>
+        <div class="brand-card">H&M</div>
+    
+    </div>
+    
+    <h1 class="section-title">
+        📧 Join Our Newsletter
+    </h1>
+    
+    <div class="newsletter">
+    
+        <h2>
+            Get Exclusive Deals & Offers
+        </h2>
+    
+        <br>
+    
+        <input type="email" placeholder="Enter your email">
+    
+        <button>
+            Subscribe
+        </button>
+    
+    </div>
+    
+    <footer>
+    
+        <h2>
+            MY STREETWEAR
+        </h2>
+    
+        <br>
+    
+        <p>
+            Premium Indian Street Fashion Brand
+        </p>
+    
+        <br>
+    
+        <p>
+            © 2026 All Rights Reserved
+        </p>
+    
+    </footer>
+    
+    </body>
+    
+    </html>

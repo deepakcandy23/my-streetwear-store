@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f5f6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        .title {
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .status {
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #d4edda;
+            color: green;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff3f6c;
+            margin-top: 10px;
+        }
+
+        .date {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .quantity {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .track {
+            margin-top: 15px;
+            display: inline-block;
+            background: #ff3f6c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .timeline {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .step {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f8f8f8;
+            border-radius: 10px;
+        }
+
+        .empty {
+            background: white;
+            padding: 80px;
+            text-align: center;
+            font-size: 30px;
+            border-radius: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">
+            📦 My Orders
+        </h1>
+
+        {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+
+                <div class="product-name">
+                    {{ order.product.name }}
+                </div>
+
+                <div class="status">
+                    {{ order.status|default:"Delivered" }}
+                </div>
+
+            </div>
+
+            <div class="price">
+                ₹{{ order.total_price }}
+            </div>
+
+            <div class="quantity">
+                Quantity : {{ order.quantity }}
+            </div>
+
+            <div class="date">
+                Ordered On : {{ order.order_date }}
+            </div>
+
+            <a href="#" class="track">
+                Track Order
+            </a>
+
+            <div class="timeline">
+
+                <div class="step">
+                    ✅ Order Confirmed
+                </div>
+
+                <div class="step">
+                    📦 Packed
+                </div>
+
+                <div class="step">
+                    🚚 Shipped
+                </div>
+
+                <div class="step">
+                    🏠 Delivered
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty">
+
+            📦 No Orders Yet
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

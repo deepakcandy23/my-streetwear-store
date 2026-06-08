@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f5f6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .title {
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .checkout-box {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .left,
+        .right {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .total {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff3f6c;
+            margin-top: 20px;
+        }
+
+        .place-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #ff3f6c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">
+            💳 Checkout
+        </h1>
+
+        <div class="checkout-box">
+
+            <div class="left">
+
+                <h2 class="section-title">
+                    📍 Delivery Address
+                </h2>
+
+                <input type="text" placeholder="Full Name">
+
+                <input type="text" placeholder="Phone Number">
+
+                <input type="text" placeholder="City">
+
+                <input type="text" placeholder="State">
+
+                <input type="text" placeholder="Pincode">
+
+                <textarea rows="4" placeholder="Full Address"></textarea>
+
+                <h2 class="section-title">
+                    💰 Payment Method
+                </h2>
+
+                <select>
+
+                    <option>
+                        Cash On Delivery
+                    </option>
+
+                    <option>
+                        UPI Payment
+                    </option>
+
+                    <option>
+                        Credit Card
+                    </option>
+
+                    <option>
+                        Debit Card
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="right">
+
+                <h2 class="section-title">
+                    📦 Order Summary
+                </h2>
+
+                {% for item in cart_items %}
+
+                <div class="order-item">
+
+                    <div>
+                        {{ item.product.name }}
+                    </div>
+
+                    <div>
+                        ₹{{ item.product.price }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <div class="total">
+                    ₹{{ total }}
+                </div>
+
+                <a href="/place-order/" class="place-btn">
+                    PLACE ORDER
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

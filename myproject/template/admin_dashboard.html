@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f5f6;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #111;
+            padding: 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff3f6c;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .sidebar a:hover {
+            background: #ff3f6c;
+        }
+
+        .main {
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .heading {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .card h1 {
+            font-size: 45px;
+            color: #ff3f6c;
+        }
+
+        .card p {
+            margin-top: 10px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .progress {
+            height: 20px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 100%;
+            background: #ff3f6c;
+            width: 80%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #ff3f6c;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status {
+            background: #d4edda;
+            color: green;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            ADMIN
+        </div>
+
+        <a href="/dashboard/">
+            📊 Dashboard
+        </a>
+
+        <a href="/">
+            🏠 Website
+        </a>
+
+        <a href="/admin/">
+            ⚙ Django Admin
+        </a>
+
+        <a href="/orders/">
+            📦 Orders
+        </a>
+
+        <a href="/cart/">
+            🛒 Cart
+        </a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="heading">
+            📊 Sales Dashboard
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h1>{{ total_products }}</h1>
+                <p>Total Products</p>
+            </div>
+
+            <div class="card">
+                <h1>{{ total_orders }}</h1>
+                <p>Total Orders</p>
+            </div>
+
+            <div class="card">
+                <h1>{{ total_users }}</h1>
+                <p>Total Users</p>
+            </div>
+
+            <div class="card">
+                <h1>₹{{ total_revenue }}</h1>
+                <p>Total Revenue</p>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                Revenue Progress
+            </h2>
+
+            <div class="progress">
+                <div class="bar"></div>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                Recent Activities
+            </h2>
+
+            <table>
+
+                <tr>
+                    <th>Activity</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>New Orders Received</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Users Registered</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Products Added</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Revenue Updated</td>
+                    <td><span class="status">Active</span></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
